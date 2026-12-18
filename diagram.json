@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "author": "Olimi Archangel",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 120, "left": 0, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -30, "left": 340, "attrs": { "temperature": "28", "humidity": "55" } },
+    { "type": "wokwi-potentiometer", "id": "soil", "top": 330, "left": 340, "attrs": {} },
+    { "type": "wokwi-lcd1602", "id": "lcd1", "top": -150, "left": -10, "attrs": { "pins": "i2c" } },
+    { "type": "wokwi-relay-module", "id": "relayPump", "top": 120, "left": 480, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relayFan", "top": 210, "left": 480, "attrs": {} },
+    { "type": "wokwi-led", "id": "ledPump", "top": 100, "left": 700, "attrs": { "color": "blue", "label": "PUMP" } },
+    { "type": "wokwi-led", "id": "ledFan", "top": 190, "left": 700, "attrs": { "color": "green", "label": "FAN" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 140, "left": 640, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 230, "left": 640, "rotate": 90, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "uno:5V", "dht1:VCC", "red", [] ],
+    [ "uno:GND.1", "dht1:GND", "black", [] ],
+    [ "uno:2", "dht1:SDA", "green", [] ],
+
+    [ "uno:5V", "soil:VCC", "red", [] ],
+    [ "uno:GND.2", "soil:GND", "black", [] ],
+    [ "uno:A0", "soil:SIG", "orange", [] ],
+
+    [ "uno:5V", "lcd1:VCC", "red", [] ],
+    [ "uno:GND.1", "lcd1:GND", "black", [] ],
+    [ "uno:A4", "lcd1:SDA", "blue", [] ],
+    [ "uno:A5", "lcd1:SCL", "purple", [] ],
+
+    [ "uno:5V", "relayPump:VCC", "red", [] ],
+    [ "uno:GND.2", "relayPump:GND", "black", [] ],
+    [ "uno:7", "relayPump:IN", "yellow", [] ],
+    [ "uno:5V", "relayPump:COM", "red", [] ],
+    [ "relayPump:NO", "r1:1", "blue", [] ],
+    [ "r1:2", "ledPump:A", "blue", [] ],
+    [ "ledPump:C", "uno:GND.3", "black", [] ],
+
+    [ "uno:5V", "relayFan:VCC", "red", [] ],
+    [ "uno:GND.2", "relayFan:GND", "black", [] ],
+    [ "uno:8", "relayFan:IN", "yellow", [] ],
+    [ "uno:5V", "relayFan:COM", "red", [] ],
+    [ "relayFan:NO", "r2:1", "green", [] ],
+    [ "r2:2", "ledFan:A", "green", [] ],
+    [ "ledFan:C", "uno:GND.3", "black", [] ]
+  ],
+  "dependencies": {}
+}
